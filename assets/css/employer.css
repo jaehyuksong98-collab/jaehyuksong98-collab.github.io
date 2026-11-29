@@ -49,3 +49,75 @@
   header { flex-wrap: wrap; gap: 12px 20px; }
   nav a:nth-child(2) { display: inline; }
 }
+
+/* Step markers connect the four stages without crossing the copy. */
+.process {
+  --step-gap: 32px;
+  gap: var(--step-gap);
+  border-top: 0;
+  padding-top: 0;
+}
+.process > div {
+  position: relative;
+  padding-top: 22px;
+}
+.process > div::before {
+  content: '';
+  position: absolute;
+  top: 4px;
+  left: 0;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #45698d;
+}
+.process > div:not(:last-child)::after {
+  content: '';
+  position: absolute;
+  top: 7px;
+  left: 4px;
+  width: calc(100% + var(--step-gap));
+  height: 2px;
+  background: #8ea7ba;
+  transform-origin: left center;
+}
+.card-action span { display: inline-block; }
+@media (prefers-reduced-motion: no-preference) {
+  .card-action span {
+    transition: transform 200ms cubic-bezier(.22, 1, .36, 1);
+  }
+  .work-card:focus-visible .card-action span {
+    transform: translate(3px, -3px);
+  }
+  .process.connector-ready > div:not(:last-child)::after {
+    scale: 0 1;
+    transition: scale 260ms cubic-bezier(.22, 1, .36, 1);
+  }
+  .process.connector-ready > div:nth-child(2)::after { transition-delay: 260ms; }
+  .process.connector-ready > div:nth-child(3)::after { transition-delay: 520ms; }
+  .process.connector-entered > div:not(:last-child)::after { scale: 1; }
+}
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .work-card:hover .card-action span { transform: translate(3px, -3px); }
+}
+@media (max-width: 700px) {
+  .process {
+    --step-gap: 22px;
+    grid-template-columns: 1fr;
+  }
+  .process > div { padding: 0 0 0 23px; }
+  .process > div::before { top: 8px; }
+  .process h3 { margin: 5px 0 5px; }
+  .process > div:not(:last-child)::after {
+    top: 12px;
+    bottom: calc(-1 * var(--step-gap) - 12px);
+    left: 3px;
+    width: 2px;
+    height: auto;
+    transform-origin: center top;
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .process.connector-ready > div:not(:last-child)::after { scale: 1 0; }
+    .process.connector-entered > div:not(:last-child)::after { scale: 1; }
+  }
+}
