@@ -157,7 +157,16 @@
 
 .note-trigger { font: inherit; color: white; background: transparent; border: 1px solid #9aadc1; border-radius: 4px; padding: .6rem 1rem; cursor: pointer; }
 .visitor-note { margin: auto; width: min(30rem, calc(100% - 2rem)); max-height: 90vh; padding: 1.5rem; color: var(--ink); background: var(--paper); border: 0; border-radius: 8px; }
-.visitor-note::backdrop { background: rgb(15 31 49 / 55%); }
+.visitor-note::backdrop { background: rgb(15 31 49 / 40%); }
+@media (prefers-reduced-motion: no-preference) {
+  .visitor-note[open] { animation: note-arrive 420ms cubic-bezier(.22, 1, .36, 1); }
+  .visitor-note[open]::backdrop { animation: note-dim 420ms ease-out; }
+  @keyframes note-arrive {
+    from { opacity: 0; transform: translateY(8px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes note-dim { from { opacity: 0; } to { opacity: 1; } }
+}
 .note-header { display: flex; align-items: center; justify-content: space-between; }
 .closing .note-header h2 { font-size: 1.7rem; margin: 0; }
 #visitor-note-form { display: grid; gap: .65rem; margin-top: 1.2rem; }
