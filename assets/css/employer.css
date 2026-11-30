@@ -53,6 +53,7 @@
 /* Step markers connect the four stages without crossing the copy. */
 .process {
   --step-gap: 32px;
+  --segment-time: 850ms;
   gap: var(--step-gap);
   border-top: 0;
   padding-top: 0;
@@ -81,6 +82,7 @@
   background: #8ea7ba;
   transform-origin: left center;
 }
+.process > div:last-child::before { background-color: #267452; }
 .card-action span { display: inline-block; }
 @media (prefers-reduced-motion: no-preference) {
   .card-action span {
@@ -89,12 +91,17 @@
   .work-card:focus-visible .card-action span {
     transform: translate(3px, -3px);
   }
+  .process.connector-ready > div:last-child::before { background-color: #45698d; }
+  .process.connector-entered > div:last-child::before {
+    background-color: #267452;
+    transition: background-color 180ms ease-out calc(3 * var(--segment-time));
+  }
   .process.connector-ready > div:not(:last-child)::after {
     scale: 0 1;
-    transition: scale 850ms ease-in-out;
+    transition: scale var(--segment-time) ease-in-out;
   }
-  .process.connector-ready > div:nth-child(2)::after { transition-delay: 850ms; }
-  .process.connector-ready > div:nth-child(3)::after { transition-delay: 1700ms; }
+  .process.connector-ready > div:nth-child(2)::after { transition-delay: var(--segment-time); }
+  .process.connector-ready > div:nth-child(3)::after { transition-delay: calc(2 * var(--segment-time)); }
   .process.connector-entered > div:not(:last-child)::after { scale: 1; }
 }
 @media (hover: hover) and (prefers-reduced-motion: no-preference) {
