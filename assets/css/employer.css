@@ -130,8 +130,6 @@
 }
 
 #approach { background: #e7eef2; }
-#insights { background: #fcfaf5; border-top: 1px solid #b9c6ce; }
-#insights h2, #insights .insight-grid h3 { font-family: Georgia, serif; font-weight: 400; }
 #approach .section-heading h2, #insights .section-heading h2 { font-size: clamp(36px, 4vw, 56px); }
 @media (min-width:701px) { .process { grid-template-columns: repeat(4,minmax(0,1fr)); } }
 
