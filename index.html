@@ -124,7 +124,7 @@ const noteDialog = document.getElementById('visitor-note');
 const noteTrigger = document.querySelector('.note-trigger');
 let noteTimer;
 function atPageEnd() {
-  return window.scrollY > 0 && window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 4;
+  return window.scrollY > 0 && window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 64;
 }
 function openNote() {
   clearTimeout(noteTimer);
@@ -132,12 +132,16 @@ function openNote() {
   if (!noteDialog.open) noteDialog.showModal();
 }
 function openAtBottom() {
-  clearTimeout(noteTimer);
-  if (atPageEnd()) {
-    noteTimer = setTimeout(() => {
-      if (atPageEnd() && !document.hidden) openNote();
-    }, 1000);
+  if (!atPageEnd()) {
+    clearTimeout(noteTimer);
+    noteTimer = undefined;
+    return;
   }
+  if (noteTimer !== undefined) return;
+  noteTimer = setTimeout(() => {
+    noteTimer = undefined;
+    if (atPageEnd() && !document.hidden) openNote();
+  }, 250);
 }
 noteTrigger.addEventListener('click', openNote);
 noteDialog.addEventListener('close', () => noteTrigger.focus({ preventScroll: true }));
