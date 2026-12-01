@@ -53,12 +53,18 @@
 <dialog id="visitor-note" class="visitor-note" aria-labelledby="note-title">
   <div class="note-header"><h2 id="note-title">Leave a note</h2>
   <form method="dialog"><button autofocus>Close</button></form></div>
-  <form id="visitor-note-form">
-    <label for="visitor-message">Was there a project you’d like to discuss?</label>
-    <textarea id="visitor-message" rows="4" required maxlength="1500"></textarea>
-    <label for="visitor-reply">Reply email (optional)</label>
-    <input id="visitor-reply" type="email" autocomplete="email">
-    <button type="submit">Open email draft ↗</button>
+  <form id="visitor-note-form" method="post" action="https://formspree.io/f/xjywqzjv">
+    <p style="color:inherit">Want to let me know you visited? Your entry is sent privately to Jaehyuk via Formspree.</p>
+    <label for="visitor-name">Name</label>
+    <input id="visitor-name" name="name" autocomplete="name" maxlength="100" required>
+    <label for="visitor-reply">Email (optional)</label>
+    <input id="visitor-reply" name="email" type="email" autocomplete="email" maxlength="254">
+    <label for="visitor-company">Company (optional)</label>
+    <input id="visitor-company" name="company" autocomplete="organization" maxlength="150">
+    <label for="visitor-message">Note (optional)</label>
+    <textarea id="visitor-message" name="message" rows="2" maxlength="1500"></textarea>
+    <button type="submit">Sign guestbook</button>
+    <span id="visitor-status" role="status"></span>
   </form>
 </dialog><div><a href="mailto:Jaehyuk.song98@gmail.com">Email me ↗</a><a href="https://www.linkedin.com/in/jaehyuk-song-50800b32a/">Connect on LinkedIn ↗</a></div></section></main><footer><span>Jaehyuk Song</span><span>Oslo, Norway · BBA, graduating 2027</span><a href="professional-presence.html">Beyond the Spreadsheet ↗</a></footer><script>
 (() => {
@@ -136,16 +142,26 @@ function openAtBottom() {
 noteTrigger.addEventListener('click', openNote);
 noteDialog.addEventListener('close', () => noteTrigger.focus({ preventScroll: true }));
 window.addEventListener('scroll', openAtBottom, { passive: true });
-document.getElementById('visitor-note-form').addEventListener('submit', function (event) {
+const guestbook = document.getElementById('visitor-note-form');
+guestbook.addEventListener('submit', async event => {
   event.preventDefault();
-  const message = document.getElementById('visitor-message');
-  const reply = document.getElementById('visitor-reply').value.trim();
-  if (!message.value.trim()) {
-    message.value = '';
-    message.reportValidity();
-    return;
+  const status = document.getElementById('visitor-status');
+  const endpoint = guestbook.getAttribute('action');
+  const button = guestbook.querySelector('[type=submit]');
+  if (button.disabled) return;
+  button.disabled = true;
+  status.textContent = 'Sending…';
+  try {
+    const response = await fetch(endpoint, {
+      method: 'POST', body: new FormData(guestbook), headers: { Accept: 'application/json' }
+    });
+    if (!response.ok) throw new Error('Submission failed');
+    guestbook.reset();
+    status.textContent = 'Thank you for visiting. Your entry has been received.';
+  } catch {
+    status.textContent = 'Could not confirm delivery. Please try again.';
+  } finally {
+    button.disabled = false;
   }
-  const body = message.value.trim() + (reply ? '\n\nReply email: ' + reply : '');
-  window.location.href = 'mailto:Jaehyuk.song98@gmail.com?subject=Portfolio%20note&body=' + encodeURIComponent(body);
 });
 </script></body></html>
